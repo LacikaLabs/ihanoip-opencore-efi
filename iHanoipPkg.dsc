@@ -10,6 +10,7 @@
 
 [Packages]
   MdePkg/MdePkg.dec
+  iHanoipPkg.dec
 
 [LibraryClasses]
   UefiApplicationEntryPoint|MdePkg/Library/UefiApplicationEntryPoint/UefiApplicationEntryPoint.inf
