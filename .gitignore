@@ -1,0 +1,7 @@
+/Build/
+/Conf/
+*.efi
+*.map
+*.debug
+*.pdb
+.DS_Store
