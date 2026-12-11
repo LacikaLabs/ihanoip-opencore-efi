@@ -16,15 +16,27 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential uuid-dev nasm python3 gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+          sudo apt-get install -y build-essential uuid-dev nasm python3 python3-venv gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
 
       - name: Checkout EDK II
         run: |
           git clone --depth 1 --recurse-submodules https://github.com/tianocore/edk2.git "$RUNNER_TEMP/edk2"
+          python3 -m venv "$RUNNER_TEMP/edk2-venv"
+          . "$RUNNER_TEMP/edk2-venv/bin/activate"
+          python -m pip install --upgrade pip
+          python -m pip install -r "$RUNNER_TEMP/edk2/pip-requirements.txt"
           make -C "$RUNNER_TEMP/edk2/BaseTools"
 
       - name: Build AArch64 EFI application
-        run: make EDK2_PATH="$RUNNER_TEMP/edk2" TOOL_CHAIN_TAG=GCC5 BUILD_TARGET=DEBUG
+        run: |
+          . "$RUNNER_TEMP/edk2-venv/bin/activate"
+          make EDK2_PATH="$RUNNER_TEMP/edk2" AARCH64_PREFIX=aarch64-linux-gnu- TOOL_CHAIN_TAG=GCC5 BUILD_TARGET=DEBUG
+
+      - name: Validate EFI executable format
+        run: |
+          EFI_FILE="$(find "$RUNNER_TEMP/edk2/Build/iHanoip" -type f -name 'iHanoipBoot.efi' -print -quit)"
+          test -n "$EFI_FILE"
+          python3 tools/validate_efi.py "$EFI_FILE"
 
       - name: Publish EFI build artifact
         uses: actions/upload-artifact@v4
