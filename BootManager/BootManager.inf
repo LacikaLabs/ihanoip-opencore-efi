@@ -1,0 +1,19 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = iHanoipBoot
+  FILE_GUID                      = 2E4C95A1-7A31-4A5C-A9F8-1D4B5E7C2701
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 0.1
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  BootManager.c
+  BootManager.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib
+  UefiBootServicesTableLib
