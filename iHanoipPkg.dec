@@ -1,0 +1,5 @@
+[Defines]
+  DEC_SPECIFICATION              = 0x0001001B
+  PACKAGE_NAME                   = iHanoipPkg
+  PACKAGE_GUID                   = 9D0C8D7B-4A4D-4F0C-9C3A-7B7B6D7A2701
+  PACKAGE_VERSION                = 0.1
