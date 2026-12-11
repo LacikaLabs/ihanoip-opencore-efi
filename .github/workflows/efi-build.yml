@@ -1,0 +1,34 @@
+name: iHanoip EFI build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-aarch64-efi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout iHanoip EFI
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential uuid-dev nasm python3 gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+
+      - name: Checkout EDK II
+        run: |
+          git clone --depth 1 --recurse-submodules https://github.com/tianocore/edk2.git "$RUNNER_TEMP/edk2"
+          make -C "$RUNNER_TEMP/edk2/BaseTools"
+
+      - name: Build AArch64 EFI application
+        run: make EDK2_PATH="$RUNNER_TEMP/edk2" TOOL_CHAIN_TAG=GCC5 BUILD_TARGET=DEBUG
+
+      - name: Publish EFI build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ihanoip-aarch64-efi
+          path: ${{ runner.temp }}/edk2/Build/iHanoip/
+          if-no-files-found: error
