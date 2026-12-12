@@ -30,7 +30,7 @@ jobs:
       - name: Build AArch64 EFI application
         run: |
           . "$RUNNER_TEMP/edk2-venv/bin/activate"
-          make EDK2_PATH="$RUNNER_TEMP/edk2" AARCH64_PREFIX=aarch64-linux-gnu- TOOL_CHAIN_TAG=GCC5 BUILD_TARGET=DEBUG
+          make EDK2_PATH="$RUNNER_TEMP/edk2" AARCH64_PREFIX=aarch64-linux-gnu- TOOL_CHAIN_TAG=GCC BUILD_TARGET=DEBUG
 
       - name: Validate EFI executable format
         run: |
