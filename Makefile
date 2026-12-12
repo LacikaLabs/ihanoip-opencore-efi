@@ -1,6 +1,6 @@
 EDK2_PATH ?= $(HOME)/src/edk2
 BUILD_TARGET ?= DEBUG
-TOOL_CHAIN_TAG ?= GCC5
+TOOL_CHAIN_TAG ?= GCC
 AARCH64_PREFIX ?= aarch64-linux-gnu-
 PLATFORM_DSC := $(CURDIR)/iHanoipPkg.dsc
 
@@ -21,7 +21,7 @@ check:
 	@echo "Source layout, EDK II package paths, and AArch64 compiler: OK"
 
 build: check
-	cd "$(EDK2_PATH)" && . ./edksetup.sh && PACKAGES_PATH="$(CURDIR):$(EDK2_PATH)" GCC5_AARCH64_PREFIX="$(AARCH64_PREFIX)" build -a AARCH64 -t "$(TOOL_CHAIN_TAG)" -b "$(BUILD_TARGET)" -p "$(PLATFORM_DSC)"
+	cd "$(EDK2_PATH)" && . ./edksetup.sh && PACKAGES_PATH="$(CURDIR):$(EDK2_PATH)" GCC_AARCH64_PREFIX="$(AARCH64_PREFIX)" build -a AARCH64 -t "$(TOOL_CHAIN_TAG)" -b "$(BUILD_TARGET)" -p "$(PLATFORM_DSC)"
 
 clean:
 	rm -rf "$(EDK2_PATH)/Build/iHanoip"
